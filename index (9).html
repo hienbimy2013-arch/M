@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Giải Mã Sách Online</title>
+
+<style>
+
+body{
+margin:0;
+font-family:"Times New Roman";
+background:#e8d3a5;
+text-align:center;
+color:#4b2e05;
+}
+
+#loading{
+margin-top:80px;
+}
+
+#menu{
+margin-top:60px;
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+font-size:18px;
+background:#8b5a2b;
+color:white;
+border:none;
+border-radius:10px;
+}
+
+button:hover{
+background:#a86a34;
+}
+
+.box{
+background:#f6e7c9;
+margin:20px auto;
+padding:20px;
+border-radius:15px;
+width:85%;
+}
+
+textarea{
+width:80%;
+height:80px;
+}
+
+.answer{
+display:none;
+color:green;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- âm thanh -->
+
+<audio id="sound">
+
+<source src="https://www.soundjay.com/buttons/sounds/button-09.mp3">
+
+</audio>
+
+<!-- Trang bìa -->
+
+<div id="loading">
+
+<img src="anhbia.jpg" width="80%" style="max-width:400px;border-radius:10px">
+
+<h1>Giải Mã Sách Online</h1>
+
+<p>Đang mở sách...</p>
+
+</div>
+
+<!-- Menu -->
+
+<div id="menu" style="display:none">
+
+<h2>Chương II: Hành trình cuộc đời</h2>
+
+<button onclick="sound(); showQuestion()">📖 Mục 1: Câu hỏi</button>
+
+<button onclick="sound(); showExercise()">📝 Mục 2: Bài tập</button>
+
+</div>
+
+<!-- Câu hỏi -->
+
+<div id="question" class="box" style="display:none">
+
+<h2>Câu hỏi</h2>
+
+<p><b>Câu 1:</b> Thiết kế sơ đồ tư duy về cuộc đời của Lê Quý Đôn</p>
+
+<textarea></textarea>
+
+<br>
+
+<button onclick="showAns('a1')">Xem đáp án</button>
+
+<p id="a1" class="answer">
+
+Sinh 1726 → Ham học → Đỗ Bảng nhãn → Làm quan → Nhà bác học.
+
+</p>
+
+<hr>
+
+<p><b>Câu 2:</b> Trình bày các mốc thời gian quan trọng</p>
+
+<textarea></textarea>
+
+<br>
+
+<button onclick="showAns('a2')">Xem đáp án</button>
+
+<p id="a2" class="answer">
+
+1726: Sinh  
+1752: Đỗ Bảng nhãn  
+1784: Qua đời
+
+</p>
+
+<hr>
+
+<p><b>Câu 3:</b> Nhận xét về cuộc đời của Lê Quý Đôn</p>
+
+<textarea></textarea>
+
+<br>
+
+<button onclick="showAns('a3')">Xem đáp án</button>
+
+<p id="a3" class="answer">
+
+Ông là nhà bác học lớn, ham học hỏi và có nhiều đóng góp cho tri thức Việt Nam.
+
+</p>
+
+</div>
+
+<!-- Bài tập -->
+
+<div id="exercise" class="box" style="display:none">
+
+<h2>Bài tập</h2>
+
+<p><b>Câu 1:</b> Từ nhỏ ông nổi tiếng vì?</p>
+
+A Anh dũng <input type="radio" name="q1"><br>
+
+B Thông minh và ham học hỏi <input type="radio" name="q1"><br>
+
+C Buôn bán <input type="radio" name="q1"><br>
+
+D Du lịch <input type="radio" name="q1"><br>
+
+<button onclick="showAns('b1')">Xem đáp án</button>
+
+<p id="b1" class="answer">Đáp án: B</p>
+
+<hr>
+
+<p><b>Câu 2:</b> Thành tựu học tập của ông?</p>
+
+A Nhà thơ <input type="radio" name="q2"><br>
+
+B Đỗ Bảng nhãn <input type="radio" name="q2"><br>
+
+C Tướng quân <input type="radio" name="q2"><br>
+
+D Thương nhân <input type="radio" name="q2"><br>
+
+<button onclick="showAns('b2')">Xem đáp án</button>
+
+<p id="b2" class="answer">Đáp án: B</p>
+
+<hr>
+
+<p><b>Câu 3:</b> Ngoài làm quan ông còn là?</p>
+
+A Nhà bác học <input type="radio" name="q3"><br>
+
+B Nghệ sĩ <input type="radio" name="q3"><br>
+
+C Thương nhân <input type="radio" name="q3"><br>
+
+D Thầy thuốc <input type="radio" name="q3"><br>
+
+<button onclick="showAns('b3')">Xem đáp án</button>
+
+<p id="b3" class="answer">Đáp án: A</p>
+
+</div>
+
+<script>
+
+function sound(){
+
+document.getElementById("sound").play();
+
+}
+
+setTimeout(function(){
+
+document.getElementById("loading").style.display="none";
+
+document.getElementById("menu").style.display="block";
+
+},2000);
+
+function showQuestion(){
+
+document.getElementById("question").style.display="block";
+
+document.getElementById("exercise").style.display="none";
+
+}
+
+function showExercise(){
+
+document.getElementById("exercise").style.display="block";
+
+document.getElementById("question").style.display="none";
+
+}
+
+function showAns(id){
+
+document.getElementById(id).style.display="block";
+
+}
+
+</script>
+
+</body>
+
+</html>
